@@ -14,6 +14,8 @@ in
   home-manager.users.vleksis = {
     imports = [
       ../shared
+
+      ../../../modules/home-manager/shared/editors/vscode.nix
     ];
 
     home.homeDirectory = homeDirectory;
