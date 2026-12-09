@@ -1,11 +1,20 @@
 { pkgs, ... }:
 
 {
-  home.packages = [ pkgs.gitleaks ];
+  home.packages = with pkgs; [
+    gitleaks
+    prek
+  ];
 
   programs = {
     git = {
       enable = true;
+      ignores = [
+        ".DS_Store"
+        "._*"
+        "__MACOSX/"
+        "Thumbs.db"
+      ];
 
       settings = {
         init.defaultBranch = "main";
